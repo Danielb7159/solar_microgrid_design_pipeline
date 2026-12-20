@@ -1,0 +1,8 @@
+item_code,category,description,unit,qty,unit_price_usd,total_usd
+PV-MOD-580,Generation,580Wp Bifacial TOPCon PV Module,unit,776,138.0,107088.0
+INV-HYB-125,Power_Electronics,125kW Hybrid Grid-Forming Inverter,unit,3,9850.0,29550.0
+BESS-LFP-240,Storage,240kWh Rack LFP Battery Module,unit,5,58000.0,290000.0
+TX-500-11KV,Transformation,500kVA 11kV/0.4kV Pad-Mounted Transformer,unit,1,21500.0,21500.0
+SWG-MV-11KV,Protection,11kV Vacuum Circuit Breaker & Relay Panel,unit,2,16200.0,32400.0
+SCADA-EMS,Controls,Microgrid EMS Controller & Telemetry Gateway,lot,1,8400.0,8400.0
+CBL-TRENCH-PKG,Distribution,MV/LV Cables & Trenching (5 Feeders),pkg,1,56375.0,56375.0

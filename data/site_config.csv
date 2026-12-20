@@ -1,0 +1,2 @@
+﻿project_name,region,design_year,pv_capacity_kw,bess_capacity_kwh,bess_max_kw,bess_roundtrip_eff,bess_min_soc,bess_max_soc,inverter_rating_kw,system_voltage_kv,power_factor,discount_rate,project_life_years,tariff_usd_kwh,om_annual_usd,capex_pv_per_kw,capex_bess_per_kwh,capex_inv_per_kw,capex_bos_pct,max_voltage_drop_pct
+Malaba_Border_Microgrid,East_Africa,2026,450,1200,300,0.90,0.15,0.95,350,11.0,0.92,0.09,20,0.19,14500,720,265,110,0.18,3.5

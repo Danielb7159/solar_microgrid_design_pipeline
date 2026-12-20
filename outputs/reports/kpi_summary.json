@@ -1,0 +1,16 @@
+{
+  "project_name": "Malaba_Border_Microgrid",
+  "pv_capacity_kw": 450.0,
+  "bess_capacity_kwh": 1200.0,
+  "equipment_capex_usd": 545313.0,
+  "total_capex_usd": 643469.34,
+  "annual_served_mwh": 899.9,
+  "unserved_energy_pct": 21.637,
+  "curtailment_pct": 13.69,
+  "renewable_reliability_pct": 78.36,
+  "annual_revenue_usd": 170980.25,
+  "annual_cashflow_usd": 156480.25,
+  "npv_usd": 784967.81,
+  "lcoe_usd_kwh": 0.0944,
+  "simple_payback_yrs": 4.11
+}
