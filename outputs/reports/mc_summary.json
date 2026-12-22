@@ -1,0 +1,10 @@
+{
+  "n_trials": 1000,
+  "npv_p10_usd": 449335.97,
+  "npv_p50_usd": 770990.21,
+  "npv_p90_usd": 1121614.41,
+  "lcoe_p10_usd_kwh": 0.0803,
+  "lcoe_p50_usd_kwh": 0.0944,
+  "lcoe_p90_usd_kwh": 0.1113,
+  "prob_negative_npv_pct": 0.0
+}
