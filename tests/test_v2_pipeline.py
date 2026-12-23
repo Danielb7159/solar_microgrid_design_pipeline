@@ -50,11 +50,15 @@ def test_n1_contingency_audit_and_sheet():
     assert len(df) >= 2
     assert (df["lost_current_a"] > 0).all()
     assert (df["status"] == "FAIL").any()
+    assert "mitigation_cable" in df.columns
+    assert set(df.loc[df["status"] == "FAIL", "mitigation_cable"]).issubset({"ABC-95", "XLPE-CU-185"})
 
     xlsx_path = ROOT / "excel" / "Solar_Microgrid_Engineering_Workbook.xlsx"
     wb = load_workbook(xlsx_path, read_only=True)
     assert "N1_Contingency" in wb.sheetnames
+    ws = wb["N1_Contingency"]
+    headers = [cell for cell in next(ws.iter_rows(min_row=1, max_row=1, values_only=True))]
+    assert "mitigation_cable" in headers
     wb.close()
-
 
 
