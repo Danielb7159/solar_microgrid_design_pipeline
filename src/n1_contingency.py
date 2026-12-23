@@ -3,7 +3,7 @@ import pandas as pd
 
 
 def _pick_current_series(feeders: pd.DataFrame, project_root: Path) -> pd.Series:
-    for col in ("current_a", "load_a", "design_current_a", "operating_current_a"):
+    for col in ("current_a", "design_current_a", "load_a", "operating_current_a"):
         if col in feeders.columns:
             s = pd.to_numeric(feeders[col], errors="coerce").fillna(0.0)
             if (s > 0).any():
@@ -21,10 +21,31 @@ def _pick_current_series(feeders: pd.DataFrame, project_root: Path) -> pd.Series
     return pd.Series(60.0, index=feeders.index)
 
 
+def _length_km_series(feeders: pd.DataFrame) -> pd.Series:
+    if "length_km" in feeders.columns:
+        s = pd.to_numeric(feeders["length_km"], errors="coerce")
+        if s.notna().any():
+            return s.fillna(0.5)
+    if "length_m" in feeders.columns:
+        s_m = pd.to_numeric(feeders["length_m"], errors="coerce")
+        if s_m.notna().any():
+            return (s_m / 1000.0).fillna(0.5)
+    return pd.Series(0.5, index=feeders.index)
+
+
+def _recommend_mitigation(violations: list[str], worst_loading: float) -> str:
+    if not violations:
+        return "NONE"
+    has_overload = any(v.endswith(":OVERLOAD") for v in violations)
+    if has_overload and worst_loading >= 110.0:
+        return "XLPE-CU-185"
+    return "ABC-95"
+
+
 def run_n1_contingency(project_root: Path, ambient_c: float = 35.0, pf: float = 0.92) -> pd.DataFrame:
     feeders = pd.read_csv(project_root / "data" / "feeder_network.csv").copy()
-    currents = _pick_current_series(feeders, project_root)
-    feeders["_current_a"] = currents
+    feeders["_current_a"] = _pick_current_series(feeders, project_root)
+    feeders["_length_km"] = _length_km_series(feeders)
 
     derate = max(0.65, 1.0 - max(0.0, ambient_c - 30.0) * 0.012)
     sin_phi = (max(0.0, 1.0 - pf ** 2)) ** 0.5
@@ -47,7 +68,7 @@ def run_n1_contingency(project_root: Path, ambient_c: float = 35.0, pf: float = 
             base_i = float(rem["_current_a"])
             base_amp = float(rem.get("ampacity_a", 150.0))
             eff_amp = base_amp * derate
-            length_km = float(rem.get("length_km", 0.5))
+            length_km = float(rem["_length_km"])
             kv = float(rem.get("voltage_kv", 0.4))
             r_ohm = float(rem.get("resistance_ohm_km", 0.44))
             x_ohm = float(rem.get("reactance_ohm_km", 0.09))
@@ -79,6 +100,7 @@ def run_n1_contingency(project_root: Path, ambient_c: float = 35.0, pf: float = 
             "max_loading_pct": round(max(worst_loading, 0.0), 1),
             "max_vdrop_pct": round(worst_vdrop, 2),
             "status": status,
+            "mitigation_cable": _recommend_mitigation(violations, worst_loading),
             "violations": ";".join(violations) if violations else "NONE",
         })
 
