@@ -42,3 +42,19 @@ def test_excel_has_v2_sheets():
     assert "Monte_Carlo_Risk" in wb.sheetnames
     assert "Feeder_Power_Flow" in wb.sheetnames
     wb.close()
+
+def test_n1_contingency_audit_and_sheet():
+    n1_path = ROOT / "outputs" / "reports" / "n1_contingency_audit.csv"
+    assert n1_path.exists()
+    df = pd.read_csv(n1_path)
+    assert len(df) >= 2
+    assert (df["lost_current_a"] > 0).all()
+    assert (df["status"] == "FAIL").any()
+
+    xlsx_path = ROOT / "excel" / "Solar_Microgrid_Engineering_Workbook.xlsx"
+    wb = load_workbook(xlsx_path, read_only=True)
+    assert "N1_Contingency" in wb.sheetnames
+    wb.close()
+
+
+
