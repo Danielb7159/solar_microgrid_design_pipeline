@@ -25,6 +25,12 @@ def main() -> None:
     wb = load_workbook(xlsx_path)
     write_df_sheet(wb, "Monte_Carlo_Risk", mc_df)
     write_df_sheet(wb, "Feeder_Power_Flow", pf_df)
+
+    n1_path = reports / "n1_contingency_audit.csv"
+    if n1_path.exists():
+        n1_df = pd.read_csv(n1_path)
+        write_df_sheet(wb, "N1_Contingency", n1_df)
+
     wb.save(xlsx_path)
     print(f"Updated workbook: {xlsx_path}")
 
