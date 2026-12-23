@@ -1,0 +1,6 @@
+feeder_id,length_km,current_a,derated_ampacity_a,loading_pct,vdrop_pct,status,recommended_cable,recommended_ampacity_a
+FDR-01,0.5,60.0,394.8,15.2,1.99,OK,AS-IS,394.8
+FDR-02,0.5,60.0,343.1,17.5,2.29,OK,AS-IS,343.1
+FDR-03,0.5,60.0,343.1,17.5,2.29,OK,AS-IS,343.1
+FDR-04,0.5,60.0,108.1,55.5,10.83,UPGRADE_RECOMMENDED,ABC-95,210.0
+FDR-05,0.5,60.0,108.1,55.5,10.83,UPGRADE_RECOMMENDED,ABC-95,210.0
