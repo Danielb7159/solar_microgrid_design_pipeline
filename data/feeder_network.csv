@@ -1,6 +1,6 @@
-﻿feeder_id,from_node,to_node,length_m,design_current_a,cable_spec,resistance_ohm_km,ampacity_a,unit_cost_usd_m,trench_cost_usd_m,depth_m
-FDR-01,INV-SKID-01,MDB-MAIN,85,310,3x185mm2_XLPE_Cu,0.128,420,48,26,1.0
-FDR-02,BESS-01,MDB-MAIN,45,280,3x150mm2_XLPE_Cu,0.153,365,41,24,1.0
-FDR-03,MDB-MAIN,TX-11KV,30,260,3x150mm2_XLPE_Cu,0.153,365,43,25,1.0
-FDR-04,TX-11KV,LOAD-NORTH,620,24,3x35mm2_AL_ABC,0.868,115,14,18,1.1
-FDR-05,TX-11KV,LOAD-SOUTH,790,19,3x35mm2_AL_ABC,0.868,115,14,18,1.1
+feeder_id,from_node,to_node,length_m,design_current_a,cable_spec,resistance_ohm_km,ampacity_a,unit_cost_usd_m,trench_cost_usd_m,depth_m,voltage_kv,reactance_ohm_km
+FDR-01,INV-SKID-01,MDB-MAIN,85,310,3x185mm2_XLPE_Cu,0.128,420,48,26,1.0,0.4,0.08
+FDR-02,BESS-01,MDB-MAIN,45,280,3x150mm2_XLPE_Cu,0.153,365,41,24,1.0,0.4,0.085
+FDR-03,MDB-MAIN,TX-11KV,30,260,3x150mm2_XLPE_Cu,0.153,365,43,25,1.0,0.4,0.085
+FDR-04,TX-11KV,LOAD-NORTH,620,24,3x35mm2_AL_ABC,0.868,115,14,18,1.1,11.0,0.1
+FDR-05,TX-11KV,LOAD-SOUTH,790,19,3x35mm2_AL_ABC,0.868,115,14,18,1.1,11.0,0.1
