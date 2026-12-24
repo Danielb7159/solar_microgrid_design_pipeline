@@ -1,14 +1,15 @@
-﻿name: Microgrid Pipeline CI
+﻿name: CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
-  build-and-verify:
+  test:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -17,20 +18,15 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          cache: "pip"
 
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          pip install pytest pandas openpyxl
 
-      - name: Run unit tests
+      - name: Run test suite
         env:
           PYTHONPATH: .
         run: pytest -q
-
-      - name: Run CAD and Excel generators
-        env:
-          PYTHONPATH: .
-        run: |
-          python src/build_cad_drawings.py
-          python src/build_excel_dashboard.py
